@@ -1,1 +1,286 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120B1F"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mona Knows Homes · Command Center (Concept Demo)</title>
+<style>
+:root{--bg:#120B1F;--panel:#241238;--purple:#5B2A86;--aqua:#2EC4B6;--gold:#D9A441;--rose:#C2417A;--ivory:#F6EFE4;--mist:#B7A6D6;--glass:rgba(36,18,56,.55);--line:rgba(183,166,214,.16);--r:20px;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ivory);font:15px/1.45 -apple-system,"Inter","Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:96px}
+.serif{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;letter-spacing:.2px}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--purple);top:-20%;left:-15%}.aurora i:nth-child(2){background:#127a76;bottom:-25%;right:-15%;animation-duration:28s;opacity:.28}.aurora i:nth-child(3){background:#8a6a1f;top:40%;left:45%;width:30vmax;height:30vmax;opacity:.14;animation-duration:34s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px max(16px,env(safe-area-inset-left));backdrop-filter:blur(22px) saturate(160%);background:rgba(18,11,31,.66);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--aqua));box-shadow:0 0 24px rgba(46,196,182,.35);font-family:Georgia,serif;font-weight:700}
+.logo b{display:block;font-size:17px;line-height:1.1}.logo small{color:var(--gold);font-size:9.5px;letter-spacing:2.4px;text-transform:uppercase}
+.search{position:relative;flex:1;max-width:480px;margin-left:auto}
+.search input{width:100%;padding:11px 16px 11px 40px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ivory);font-size:14px;outline:none;transition:.3s var(--ease)}
+.search input:focus{border-color:var(--aqua);box-shadow:0 0 0 4px rgba(46,196,182,.14),0 8px 30px rgba(0,0,0,.4);background:rgba(255,255,255,.08)}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:17px;opacity:.6}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:rgba(28,14,44,.97);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:18px;padding:8px;display:none;box-shadow:0 24px 60px rgba(0,0,0,.6);max-height:60vh;overflow:auto}
+.results.on{display:block;animation:pop .3s var(--ease)}.results h6{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:8px 10px 4px}
+.results .it{padding:9px 10px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}.results .it:hover{background:rgba(46,196,182,.12)}.results span{color:var(--mist);font-size:12.5px}
+nav.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);position:relative}
+nav.tabs button{position:relative;z-index:1;border:0;background:none;color:var(--mist);padding:9px 20px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px;transition:color .3s}nav.tabs button.on{color:#fff}
+nav.tabs .pill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(135deg,var(--purple),#7a3fb0);box-shadow:0 6px 22px rgba(91,42,134,.6),inset 0 1px 0 rgba(255,255,255,.2);transition:.45s var(--ease)}
+main{max-width:1320px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left))}
+section.view{display:none}section.view.on{display:block;animation:rise .6s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-6px)}}
+.hello{margin-bottom:18px}.hello h1{font-size:clamp(26px,4.5vw,40px);font-weight:500;line-height:1.1}
+.hello h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#f3d48c,var(--gold));-webkit-background-clip:text;color:transparent;background-size:200%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,164,65,.4);padding:6px 12px;border-radius:999px;background:rgba(217,164,65,.07);margin-bottom:10px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.card{position:relative;grid-column:span 12;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(18px) saturate(140%);overflow:hidden;transition:transform .5s var(--ease),border-color .3s,box-shadow .4s;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:rise .7s var(--ease) both}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(46,196,182,.12),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}.card:hover{border-color:rgba(46,196,182,.3)}
+.card h3{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--mist);font-weight:600;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}
+@media(min-width:900px){.s5{grid-column:span 5}.s7{grid-column:span 7}}
+.today{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13.5px;display:flex;gap:8px;align-items:center}.chip.hot{border-color:rgba(194,65,122,.55);background:rgba(194,65,122,.1)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua);animation:pulse 2s infinite;flex:none}.hot .dot{background:var(--rose);box-shadow:0 0 10px var(--rose)}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+.hero{font-size:clamp(44px,7vw,68px);font-weight:500;background:linear-gradient(120deg,#fff,var(--gold) 55%,#f3d48c);-webkit-background-clip:text;color:transparent;line-height:1}
+.delta{color:var(--aqua);font-size:13px;margin:6px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.kpi{padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.kpi b{display:block;font-size:22px;font-weight:600}.kpi span{font-size:11px;color:var(--mist);text-transform:uppercase;letter-spacing:1.2px}
+svg.chart{width:100%;height:120px;overflow:visible}
+.map{position:relative;height:380px;border-radius:16px;overflow:hidden;background:#0d0719;border:1px solid var(--line);touch-action:none;cursor:grab}.map:active{cursor:grabbing}.map>svg{width:100%;height:100%;display:block}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.mapctl button{border:1px solid var(--line);background:rgba(36,18,56,.85);color:var(--ivory);width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;transition:.25s var(--ease)}.mapctl button:hover{border-color:var(--aqua);transform:scale(1.08)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.f{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mist);cursor:pointer;font-size:13px;transition:.3s var(--ease);display:flex;align-items:center;gap:7px}
+.f i{width:9px;height:9px;border-radius:50%}.f.on{color:#fff;border-color:currentColor;background:rgba(255,255,255,.07);box-shadow:0 0 18px -4px currentColor}
+.pin{cursor:pointer;transition:opacity .4s}.pin rect{transition:.3s var(--ease)}.pin.hl rect{fill:var(--purple);transform:scale(1.2)}.pin text{pointer-events:none}
+.pop{position:absolute;left:12px;bottom:12px;right:60px;max-width:300px;border-radius:16px;background:rgba(18,11,31,.94);backdrop-filter:blur(16px);border:1px solid rgba(217,164,65,.35);display:none;z-index:3;overflow:hidden}
+.pop.on{display:block;animation:pop .35s var(--ease)}.pop img{width:100%;height:96px;object-fit:cover;display:block}.pop div{padding:12px}.pop .p{color:var(--gold);font-size:20px;font-family:Georgia,serif}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.day{text-align:center;padding:9px 0;border-radius:14px;cursor:pointer;border:1px solid transparent;transition:.3s var(--ease)}.day small{display:block;color:var(--mist);font-size:10.5px;letter-spacing:1px}.day b{font-size:17px}
+.day.on{background:linear-gradient(160deg,var(--purple),#3a1a5c);border-color:rgba(46,196,182,.5);box-shadow:0 8px 24px rgba(91,42,134,.5)}.day.has b::after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin:2px auto 0}
+.ev{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:center}.ev time{color:var(--gold);font-size:12.5px;min-width:62px}.ev small{color:var(--mist);display:block;font-size:12px}
+.note{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);margin-bottom:8px;border:1px solid transparent;transition:.3s var(--ease)}
+.note:hover{border-color:var(--line);transform:translateX(4px)}.note.hot{border-left:3px solid var(--rose)}.note.ok{border-left:3px solid var(--aqua)}.note div{flex:1;font-size:13.5px}.note small{color:var(--mist);display:block;font-size:12px}
+.btn{border:0;padding:0 16px;height:36px;font-size:13px;font-weight:600;color:#06241f;background:linear-gradient(135deg,var(--aqua),#7ee8de);box-shadow:0 6px 20px rgba(46,196,182,.35);border-radius:12px;cursor:pointer;transition:.3s var(--ease);white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(46,196,182,.5)}.btn:active{transform:scale(.96)}.btn.ghost{background:rgba(255,255,255,.06);color:var(--ivory);box-shadow:none;border:1px solid var(--line)}
+.contact{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;transition:.3s var(--ease)}.contact:hover{background:rgba(255,255,255,.06);transform:translateX(4px)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--aqua));flex:none}
+.contact small{color:var(--mist);display:block;font-size:12px}.tag{margin-left:auto;font-size:10.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold);white-space:nowrap}
+.mini{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ivory);outline:none;font-size:14px}.mini:focus{border-color:var(--aqua)}select.mini{width:auto;padding:9px 12px}select.mini option{background:#241238}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.seg{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.seg button{border:0;background:none;color:var(--mist);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600}.seg button.on{background:var(--purple);color:#fff}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:14px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.col{scroll-snap-align:start;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:300px;transition:.3s}.col.over{border-color:var(--aqua);background:rgba(46,196,182,.07)}
+.col h4{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--mist);display:flex;justify-content:space-between;padding:4px 6px 12px}.col h4 span{background:rgba(255,255,255,.08);padding:1px 9px;border-radius:99px;color:var(--gold)}
+.k{padding:14px;border-radius:14px;background:linear-gradient(160deg,rgba(91,42,134,.55),rgba(36,18,56,.85));border:1px solid var(--line);margin-bottom:10px;cursor:grab;transition:.35s var(--ease);animation:rise .5s var(--ease) both}
+.k:hover{transform:translateY(-3px) rotate(-.4deg);border-color:rgba(46,196,182,.5);box-shadow:0 14px 30px rgba(0,0,0,.45)}.k.drag{opacity:.4}.k b{display:block;margin-bottom:6px;font-weight:600}.k small{color:var(--mist)}
+.pl{display:flex;gap:6px;margin-top:10px;align-items:center;flex-wrap:wrap}.pl em{font-style:normal;font-size:10.5px;padding:3px 8px;border-radius:8px;background:rgba(46,196,182,.14);color:var(--aqua)}.pl em.g{background:rgba(217,164,65,.14);color:var(--gold)}.pl em.p{background:rgba(183,166,214,.15);color:var(--mist)}
+.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--gold));border-radius:9px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .h{text-align:center;color:var(--mist);font-size:11px;letter-spacing:1.5px;padding:6px}
+.cell{min-height:92px;border:1px solid var(--line);border-radius:12px;padding:6px;background:rgba(255,255,255,.03);font-size:11px}.cell b{color:var(--mist);font-size:12px}.cell.today{border-color:var(--gold);box-shadow:0 0 20px -6px var(--gold)}
+.cell i{display:block;font-style:normal;margin-top:4px;padding:3px 6px;border-radius:7px;background:rgba(91,42,134,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}.cell i.e{background:rgba(46,196,182,.25)}
+.hbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.price{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;color:var(--mist)}.price input{accent-color:var(--aqua);width:110px}.price b{color:var(--gold);min-width:112px;text-align:center;font-weight:600}
+.split{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:1000px){.split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.split .mapwrap{position:sticky;top:84px;align-self:start}.split .map{height:calc(100vh - 150px);min-height:480px}.mtog{display:none}}
+.lgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.home{border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--line);cursor:pointer;transition:.45s var(--ease);animation:rise .6s var(--ease) both;position:relative}
+.home:hover{transform:translateY(-6px);border-color:rgba(217,164,65,.5);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 40px -10px rgba(217,164,65,.4)}
+.ph{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--purple),#127a76);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}.home:hover .ph img{transform:scale(1.07)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,11,31,.85))}
+.st{position:absolute;left:12px;top:12px;z-index:2;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;padding:5px 10px;border-radius:99px;font-weight:700;color:#120B1F}
+.heart{position:absolute;right:10px;top:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(18,11,31,.55);backdrop-filter:blur(8px);color:#fff;font-size:17px;cursor:pointer;transition:.3s var(--ease)}.heart.on{color:var(--rose);transform:scale(1.15)}
+.pp{position:absolute;left:14px;bottom:10px;z-index:2;font-size:24px}
+.hb{padding:12px 14px 14px}.hb .s{color:var(--mist);font-size:13px}.hb .a{font-weight:600;margin:2px 0}
+.eng{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--mist)}.eng b{color:var(--ivory)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -6px 14px;border-radius:18px}.gal div{flex:none;width:92%;aspect-ratio:16/10;scroll-snap-align:center;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--purple),#127a76)}.gal img{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.stats div{text-align:center;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}.stats b{display:block;font-size:18px}.stats span{font-size:10px;color:var(--mist);letter-spacing:1px;text-transform:uppercase}
+.sub{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin:18px 0 8px}
+.ai{padding:10px 12px;border-radius:12px;background:rgba(46,196,182,.08);border:1px solid rgba(46,196,182,.25);margin-bottom:6px;font-size:13.5px;display:flex;gap:8px;justify-content:space-between;align-items:center}
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(5,2,10,.65);backdrop-filter:blur(6px)}.sheet.on{display:flex;animation:fade .3s}@keyframes fade{from{opacity:0}}
+.sheet .in{width:min(620px,100%);background:linear-gradient(180deg,#2a1542,#170c26);border:1px solid var(--line);border-radius:28px 28px 0 0;padding:12px 22px calc(26px + env(safe-area-inset-bottom));animation:slide .45s var(--ease);max-height:92vh;overflow:auto}
+@keyframes slide{from{transform:translateY(100%)}}@media(min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:28px}}
+.grab{width:44px;height:4px;border-radius:9px;background:var(--line);margin:0 auto 16px}.sheet h2{font-weight:500;font-size:26px;margin-bottom:4px}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.chk u{width:20px;height:20px;border-radius:7px;border:1.5px solid var(--mist);display:grid;place-items:center;text-decoration:none;font-size:12px}.chk.d u{background:var(--aqua);border-color:var(--aqua);color:#06241f}.chk.d span{opacity:.5;text-decoration:line-through}
+.bottom{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;padding:8px;border-radius:26px;background:rgba(28,14,44,.84);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6);gap:4px}
+.bottom button{flex:1;border:0;background:none;color:var(--mist);padding:9px 0;border-radius:20px;font-size:10.5px;letter-spacing:.8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:.35s var(--ease)}
+.bottom button.on{color:#fff;background:linear-gradient(135deg,var(--purple),#7a3fb0);box-shadow:0 6px 20px rgba(91,42,134,.6)}.bottom svg{width:22px;height:22px}
+.toast{position:fixed;top:78px;left:50%;translate:-50% -20px;opacity:0;z-index:80;padding:12px 20px;border-radius:99px;background:rgba(18,11,31,.95);border:1px solid var(--aqua);box-shadow:0 10px 40px rgba(46,196,182,.3);transition:.45s var(--ease);pointer-events:none;font-size:14px;max-width:92vw;text-align:center}.toast.on{opacity:1;translate:-50% 0}
+.foot{text-align:center;color:var(--mist);font-size:11px;letter-spacing:1.5px;margin:30px 0;opacity:.7}
+@media(max-width:820px){nav.tabs{display:none}.bottom{display:flex}header{gap:8px}.logo small,.logo b{display:none}.map{height:320px}.cell{min-height:64px}.cell i{font-size:0;height:6px;padding:0}.search{max-width:none}.price input{width:80px}}
+@media(max-width:999px){.split.showmap .lgrid{display:none}.split:not(.showmap) .mapwrap{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<header>
+ <div class="logo"><div class="mark">M</div><div><b class="serif">Mona Knows Homes</b><small>Command Center</small></div></div>
+ <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+ <input id="gs" placeholder="Search homes, contacts, content…" autocomplete="off"><div class="results" id="gres"></div></div>
+ <nav class="tabs" id="tabs"><span class="pill"></span><button data-v="home" class="on">Home</button><button data-v="homes">My Homes</button><button data-v="social">Social</button><button data-v="events">Events</button></nav>
+</header>
+<main>
+<section class="view on" id="home">
+ <div class="hello"><div class="badge">Concept Demo · Dummy Data</div><h1 class="serif" id="greet"></h1></div>
+ <div class="grid">
+  <div class="card" style="padding:14px 18px"><div class="today" id="today"></div></div>
+  <div class="card s5"><h3>Closed Volume · YTD <span style="color:var(--gold)">2026</span></h3>
+   <div class="hero serif" id="hero">$0</div><div class="delta">▲ 18.4% vs. last year</div>
+   <svg class="chart" id="chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
+   <div class="kpis"><div class="kpi"><b id="k1">0</b><span>Closings</span></div><div class="kpi"><b id="k2">0</b><span>Active</span></div><div class="kpi"><b id="k3">0</b><span>Pending</span></div></div></div>
+  <div class="card s7"><h3>Market Map <span>Tap a price</span></h3>
+   <div class="filters" id="filters" style="margin-bottom:12px"></div><div class="map" id="map1"></div></div>
+  <div class="card s5"><h3>This Week</h3><div class="week" id="week"></div><div id="evs"></div></div>
+  <div class="card s7"><h3>Important</h3><div id="notes"></div></div>
+  <div class="card"><h3>Hottest Homes · Engagement <button class="btn ghost" style="height:30px" onclick="go('homes')">See all</button></h3><div class="lgrid" id="hot"></div></div>
+  <div class="card"><h3>Contacts <span id="cc"></span></h3><input class="mini" id="cs" placeholder="Search name, neighborhood, tag…" style="margin-bottom:8px"><div id="clist" style="display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div></div>
+ </div></section>
+
+<section class="view" id="homes">
+ <div class="toolbar"><div><h1 class="serif" style="font-weight:500;font-size:30px">My Homes</h1><small style="color:var(--mist)" id="hcount"></small></div><div class="seg mtog" id="mtog"><button class="on" data-m="list">List</button><button data-m="map">Map</button></div></div>
+ <div class="hbar"><div class="filters" id="hfil"></div>
+  <div class="price"><span>Price</span><input type="range" id="pmin" min="300000" max="1500000" step="25000" value="300000"><b id="plabel"></b><input type="range" id="pmax" min="300000" max="1500000" step="25000" value="1500000"></div>
+  <select class="mini" id="hbeds"><option value="0">Any beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select>
+  <select class="mini" id="hsort"><option value="eng">Most engaged</option><option value="new">Newest</option><option value="pa">Price ↑</option><option value="pd">Price ↓</option></select>
+  <input class="mini" id="hq" placeholder="Neighborhood or address" style="max-width:220px"></div>
+ <div class="split" id="split"><div class="lgrid" id="hgrid"></div><div class="mapwrap"><div class="map" id="map2"></div></div></div></section>
+
+<section class="view" id="social">
+ <div class="toolbar"><h1 class="serif" style="font-weight:500;font-size:30px">Content Studio</h1><div style="display:flex;gap:10px"><div class="seg" id="sseg"><button class="on" data-m="board">Board</button><button data-m="cal">Calendar</button></div><button class="btn" onclick="addCard('social')">+ Idea</button></div></div>
+ <div class="board" id="sboard"></div><div id="scal" style="display:none"></div></section>
+<section class="view" id="events">
+ <div class="toolbar"><h1 class="serif" style="font-weight:500;font-size:30px">Open Houses & Events</h1><button class="btn" onclick="addCard('events')">+ Event</button></div>
+ <div class="board" id="eboard"></div></section>
+<div class="foot">MONA KNOWS HOMES · KELLER WILLIAMS REALTY SOUTHWEST · CONCEPT DEMO · SAMPLE DATA &amp; STOCK PHOTOS</div>
+</main>
+<div class="bottom" id="bottom">
+ <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>HOME</button>
+ <button data-v="homes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>HOMES</button>
+ <button data-v="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M3 10h5"/></svg>SOCIAL</button>
+ <button data-v="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>EVENTS</button></div>
+<div class="sheet" id="sheet"><div class="in" id="sin"></div></div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)};
+const B="https://d2u1z1lopyfwlx.cloudfront.net/thumbnails/";
+const PH=["5609679d-981d-5093-9eb5-ce49dbc53aa3/4904e36e-6f5c-53c3-9c4a-78a5704ffcd0","84752d7d-67f6-58d0-a62b-0e11430c8ddb/cab57e82-3305-5a26-a02d-92ef744914fb","b16d99ad-513a-5672-a242-22ccea171788/4904e36e-6f5c-53c3-9c4a-78a5704ffcd0","362f1743-4405-54e6-97f0-804601973131/4859226e-59b9-5bc4-8078-bb549be35069","1f3a524e-0332-5c46-b756-168fbc513447/4859226e-59b9-5bc4-8078-bb549be35069","cb25f4d4-ace6-56cc-b45b-6c0b842d2950/b0ea06ab-4744-5e66-a63c-42e910139f8f","bb292920-73fb-5915-9137-30039a6b14ee/d6461e1a-2d91-58d1-b53a-e8e4cc03b965","8e9c24f2-a470-5bea-9f2b-312bdfb16e46/5a61a566-9759-5921-aa23-af4cfae397e3"];
+const img=i=>`<img loading="lazy" src="${B+PH[i]}.jpg" alt="" onerror="this.remove()">`;
+const SC_={active:['#2EC4B6','Active'],pending:['#c9a6ff','Pending'],coming:['#e86aa0','Coming Soon'],sold:['#D9A441','Sold']};
+const fmt=p=>p>=1e6?'$'+(Math.round(p/1e4)/100)+'M':'$'+Math.round(p/1e3)+'K';const full=p=>'$'+p.toLocaleString();
+const LS=[
+{id:1,a:"2418 Lakeview Ct",c:"Sugar Land",n:"Riverstone",p:649000,s:"active",b:4,ba:3.5,sf:3240,yr:2019,x:180,y:150,im:[0,3,7],v:1840,sv:96,q:14,dom:9,t:"Resort-style backyard, study, and a chef's kitchen two minutes from Riverstone Town Center.",int:[[1,"Saved · viewed 6×"],[4,"Toured Sat"],[0,"Opened listing email"]],ai:["Send to 3 matched buyers","Post a 'Just Listed' reel, Fri 6 PM","Host open house Sat 1–4 PM"]},
+{id:2,a:"915 Harvest Row",c:"Richmond",n:"Harvest Green",p:512000,s:"active",b:4,ba:3.5,sf:3120,yr:2021,x:560,y:130,im:[2,4,7],v:1210,sv:61,q:8,dom:14,t:"Farm-to-table community living with a gourmet kitchen and covered patio.",int:[[6,"Saved · viewed 4×"],[5,"Asked about HOA"]],ai:["Price check: 3 comps sold higher","Schedule broker preview Wed","Create Harvest Green neighborhood Top 10"]},
+{id:3,a:"60 Cross Creek Ln",c:"Fulshear",n:"Cross Creek Ranch",p:889000,s:"active",b:5,ba:4.5,sf:4310,yr:2022,x:620,y:340,im:[1,5,7],v:2260,sv:143,q:19,dom:6,t:"Designer-finished estate with a pool, outdoor kitchen and a media room.",int:[[4,"Requested private tour"],[1,"Saved · viewed 5×"],[6,"Shared with spouse"]],ai:["Book private tour for Dr. Park","Pro video walkthrough = +40% saves","Pitch to relocation list (12 contacts)"]},
+{id:4,a:"9 Sweetwater Cir",c:"Sugar Land",n:"Sweetwater",p:1495000,s:"active",b:6,ba:6.5,sf:6480,yr:2020,x:340,y:340,im:[0,6,7],v:3120,sv:208,q:23,dom:21,t:"Gated estate on the water with a resort pool, wine room, and 4-car garage.",int:[[4,"Viewed 9×"],[3,"Saved"],[9,"Referral partner asked"]],ai:["Luxury drone reel + LinkedIn post","Send private preview to luxury network","Update price strategy — 21 DOM"]},
+{id:5,a:"1304 Sienna Pkwy",c:"Missouri City",n:"Sienna",p:425000,s:"pending",b:4,ba:3,sf:2650,yr:2018,x:220,y:400,im:[2,3,7],v:1530,sv:70,q:11,dom:12,t:"Under contract with option period ending Tuesday. Backup offers welcome.",int:[[1,"Buyer · under contract"]],ai:["Option period ends Tue — send reminder","Collect backup offers","Plan 'Just Sold' post at closing"]},
+{id:6,a:"18 Aliana Glen",c:"Richmond",n:"Aliana",p:455000,s:"pending",b:4,ba:3,sf:2780,yr:2017,x:480,y:270,im:[1,4,7],v:980,sv:42,q:6,dom:10,t:"Appraisal scheduled Thursday. Corner lot near the Grand Parkway.",int:[[6,"Buyer · under contract"]],ai:["Confirm appraisal access","Send title company update"]},
+{id:7,a:"12 Willow Bend",c:"Sugar Land",n:"Telfair",p:389000,s:"coming",b:3,ba:2.5,sf:2210,yr:2016,x:300,y:250,im:[2,4,7],v:640,sv:55,q:9,dom:0,t:"Coming soon. Fresh paint, new roof, and a lake view.",int:[[7,"Wants a heads-up"],[3,"Saved search match"]],ai:["Tease 'Coming Soon' Friday","Notify 4 saved-search buyers","Order twilight photos"]},
+{id:8,a:"400 Estate Dr",c:"Sugar Land",n:"Greatwood",p:1175000,s:"coming",b:5,ba:5.5,sf:5120,yr:2018,x:130,y:300,im:[0,5,7],v:890,sv:77,q:7,dom:0,t:"Golf-course frontage with an elevator, cabana and 3-car garage.",int:[[4,"Wants early look"],[9,"Referral partner asked"]],ai:["Private preview for luxury list","Schedule drone + video shoot","Draft launch email"]},
+{id:9,a:"210 Murphy Rd",c:"Stafford",n:"Stafford Centre",p:309000,s:"active",b:3,ba:2,sf:1760,yr:2005,x:690,y:210,im:[1,3,7],v:1470,sv:88,q:12,dom:5,t:"Move-in-ready investor favorite with strong rental demand.",int:[[3,"Saved · viewed 8×"],[7,"Toured Sun"]],ai:["Email investor list (6 contacts)","Post 'Starter home' carousel","Share rent comps with M. Bell"]},
+{id:10,a:"77 Telfair Bend",c:"Sugar Land",n:"Telfair",p:389000,s:"sold",b:3,ba:2.5,sf:2290,yr:2015,x:380,y:180,im:[2,3,7],v:2010,sv:115,q:17,dom:7,t:"Sold in 7 days. Closing Friday.",int:[[2,"Seller · closing"]],ai:["Post 'Just Sold' + testimonial","Request review after closing"]},
+{id:11,a:"2201 First Colony Dr",c:"Sugar Land",n:"First Colony",p:398000,s:"sold",b:3,ba:2,sf:2090,yr:1998,x:440,y:200,im:[1,4,7],v:1620,sv:80,q:10,dom:9,t:"Sold last month.",int:[[4,"Past client"]],ai:["Add to 'Recently Sold' carousel"]},
+{id:12,a:"502 Greatwood Pt",c:"Sugar Land",n:"Greatwood",p:372000,s:"sold",b:3,ba:2.5,sf:2300,yr:2003,x:90,y:360,im:[0,3,7],v:1330,sv:64,q:8,dom:11,t:"Sold above list.",int:[[7,"Past client"]],ai:["Anniversary note in June"]}];
+const CT=[
+{n:"Priya Menon",h:"Riverstone",t:"Past Client",note:"Closed 2024 · Home anniversary Dec 12",bud:[450,700]},
+{n:"Daniel Ortiz",h:"Sienna",t:"Buyer Lead",note:"Pre-approved $450K · wants 4BR",bud:[380,520]},
+{n:"Anita & Rohan Shah",h:"Telfair",t:"Seller",note:"Sold 77 Telfair Bend · closing Fri",bud:[0,0]},
+{n:"Marcus Bell",h:"Cross Creek Ranch",t:"Investor",note:"Looking for 2 rentals under $400K",bud:[300,420]},
+{n:"Dr. Elena Park",h:"First Colony",t:"Relocation",note:"Moving from Austin in Feb · wants pool",bud:[800,1300]},
+{n:"Sanjay Kapoor",h:"Harvest Green",t:"Past Client",note:"Referred 2 families",bud:[450,650]},
+{n:"Lauren Whitfield",h:"Aliana",t:"Buyer Lead",note:"Open house visitor Sat",bud:[420,560]},
+{n:"Tom & Grace Nguyen",h:"Greatwood",t:"Past Client",note:"Considering a move-up in 2027",bud:[550,900]},
+{n:"Farah Siddiqui",h:"Sweetwater",t:"Seller",note:"Pricing review pending",bud:[0,0]},
+{n:"Kevin Brooks",h:"Pecan Grove",t:"Lender Partner",note:"Mortgage · Fort Bend",bud:[0,0]}];
+const MONTH=[22,31,28,40,47,52,60,58,66,72,69,81];
+function countUp(el,to,f,ms=1400){const t0=performance.now();(function t(n){const p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,4);el.textContent=f(to*e);if(p<1)requestAnimationFrame(t)})(t0)}
+function makeMap(el){el.innerHTML=`<svg viewBox="0 0 800 500"><defs><radialGradient id="g1"><stop offset="0" stop-color="#2a1442"/><stop offset="1" stop-color="#0d0719"/></radialGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(183,166,214,.06)"/></pattern></defs><g class="w"><rect x="-400" y="-300" width="1600" height="1100" fill="url(#g1)"/><rect x="-400" y="-300" width="1600" height="1100" fill="url(#grid)"/><path d="M-400 380 C 50 300 200 460 420 380 S 800 300 1200 400 V800 H-400Z" fill="rgba(46,196,182,.07)"/><path d="M-100 120 L900 260" stroke="rgba(217,164,65,.22)" stroke-width="5" fill="none"/><path d="M280 -100 L360 700" stroke="rgba(217,164,65,.16)" stroke-width="4" fill="none"/><path d="M560 -100 C520 200 640 300 600 700" stroke="rgba(183,166,214,.18)" stroke-width="3" fill="none"/><path d="M-100 330 H900" stroke="rgba(183,166,214,.1)" stroke-width="2"/><g fill="rgba(183,166,214,.35)" font-size="13" letter-spacing="4"><text x="90" y="90">SUGAR LAND</text><text x="470" y="75">RICHMOND</text><text x="60" y="450">MISSOURI CITY</text><text x="570" y="440">FULSHEAR</text><text x="640" y="170">STAFFORD</text></g><g class="pins"></g></g></svg><div class="mapctl"><button class="zi">+</button><button class="zo">−</button><button class="zr">⌖</button></div><div class="pop"></div>`;
+ const w=el.querySelector('.w'),pins=el.querySelector('.pins'),pop=el.querySelector('.pop');let M={x:0,y:0,k:1},drag=null,moved=0;
+ const ap=()=>w.setAttribute('transform',`translate(${M.x} ${M.y}) scale(${M.k})`);
+ const zoom=(f,cx=400,cy=250)=>{const nk=Math.min(3,Math.max(.7,M.k*f));M.x=cx-(cx-M.x)*(nk/M.k);M.y=cy-(cy-M.y)*(nk/M.k);M.k=nk;ap()};
+ el.querySelector('.zi').onclick=()=>zoom(1.3);el.querySelector('.zo').onclick=()=>zoom(.77);el.querySelector('.zr').onclick=()=>{M={x:0,y:0,k:1};ap();pop.classList.remove('on')};
+ el.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:.89)},{passive:false});
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('.mapctl,.pop'))return;drag={x:e.clientX,y:e.clientY};moved=0});
+ addEventListener('pointermove',e=>{if(!drag)return;const sc=800/el.getBoundingClientRect().width,dx=(e.clientX-drag.x)*sc,dy=(e.clientY-drag.y)*sc;if(Math.abs(dx)+Math.abs(dy)>2)moved=1;M.x+=dx;M.y+=dy;drag={x:e.clientX,y:e.clientY};ap()});
+ addEventListener('pointerup',e=>{if(drag&&!moved&&el.contains(e.target)){const p=e.target.closest('.pin');if(p){const l=LS.find(x=>x.id==p.dataset.id);pop.innerHTML=`<div style="padding:0;height:96px;overflow:hidden">${img(l.im[0])}</div><div><small style="color:${SC_[l.s][0]};letter-spacing:2px;text-transform:uppercase;font-size:10px">${SC_[l.s][1]} · ${l.n}</small><br><b class="serif">${l.a}</b><div class="p">${full(l.p)}</div><button class="btn" style="height:30px;margin-top:8px" data-o="${l.id}">View home</button></div>`;pop.classList.add('on');pop.querySelector('[data-o]').onclick=()=>openHome(l.id)}else if(!e.target.closest('.mapctl,.pop'))pop.classList.remove('on')}drag=null});
+ return{set(l){pins.innerHTML=l.map(h=>`<g class="pin" data-id="${h.id}" transform="translate(${h.x} ${h.y})"><rect x="-27" y="-13" width="54" height="25" rx="12.5" fill="#120B1F" stroke="${SC_[h.s][0]}" stroke-width="2"/><text text-anchor="middle" y="4.5" fill="#F6EFE4" font-size="11.5" font-weight="700">${fmt(h.p)}</text></g>`).join('')},hl(id){pins.querySelectorAll('.pin').forEach(p=>p.classList.toggle('hl',p.dataset.id==id))}}}
+let vis={active:1,pending:1,coming:1,sold:1},saved=new Set([3,4]),mapH,mapM;
+function pillBtns(el,v,cb){el.innerHTML=Object.entries(SC_).map(([k,c])=>`<button class="f ${v[k]?'on':''}" data-s="${k}" style="color:${c[0]}"><i style="background:${c[0]}"></i>${c[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.f');if(!b)return;v[b.dataset.s]^=1;b.classList.toggle('on');cb()}}
+function card(l,i=0){return`<div class="home" style="animation-delay:${i*.05}s" data-id="${l.id}"><div class="ph">${img(l.im[0])}<span class="st" style="background:${SC_[l.s][0]}">${SC_[l.s][1]}</span><button class="heart ${saved.has(l.id)?'on':''}" data-h="${l.id}">${saved.has(l.id)?'♥':'♡'}</button><div class="pp serif" style="font-size:24px;color:#fff">${full(l.p)}</div></div><div class="hb"><div class="a">${l.a}</div><div class="s">${l.n} · ${l.c}, TX</div><div class="s" style="margin-top:4px"><b style="color:var(--ivory)">${l.b}</b> bd · <b style="color:var(--ivory)">${l.ba}</b> ba · <b style="color:var(--ivory)">${l.sf.toLocaleString()}</b> sf</div><div class="eng"><span>👁 <b>${l.v.toLocaleString()}</b></span><span>♥ <b>${l.sv}</b></span><span>✉ <b>${l.q}</b></span><span style="margin-left:auto">${l.s==='coming'?'Soon':l.dom+'d'}</span></div></div></div>`}
+function bindCards(root){root.querySelectorAll('.home').forEach(h=>{h.onclick=e=>{if(e.target.closest('.heart'))return;openHome(+h.dataset.id)};h.onmouseenter=()=>mapM&&mapM.hl(h.dataset.id);h.onmouseleave=()=>mapM&&mapM.hl(0)});root.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{const id=+b.dataset.h;saved.has(id)?saved.delete(id):saved.add(id);b.classList.toggle('on');b.textContent=saved.has(id)?'♥':'♡';toast(saved.has(id)?'♥ Saved to favorites':'Removed from favorites')})}
+function initHome(){const h=new Date().getHours();$('#greet').innerHTML=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', <em>Mona</em>';
+ const act=LS.filter(l=>l.s==='active').length,pen=LS.filter(l=>l.s==='pending').length;
+ countUp($('#hero'),14.8,v=>'$'+v.toFixed(1)+'M');countUp($('#k1'),38,v=>Math.round(v));countUp($('#k2'),act,v=>Math.round(v));countUp($('#k3'),pen,v=>Math.round(v));
+ $('#today').innerHTML=[["hot","Option period ends Tue · 1304 Sienna Pkwy"],["","Closing Fri · 77 Telfair Bend"],["","Open house Sat · 2418 Lakeview Ct"],["hot","3 leads waiting for reply"],["","Dr. Park requested a tour · 60 Cross Creek"]].map(x=>`<div class="chip ${x[0]}"><span class="dot"></span>${x[1]}</div>`).join('');
+ const mx=Math.max(...MONTH),pts=MONTH.map((v,i)=>[i*(400/11),110-(v/mx)*95]),d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ $('#chart').innerHTML=`<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2EC4B6"/><stop offset="1" stop-color="#D9A441"/></linearGradient><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A441" stop-opacity=".3"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></linearGradient></defs><path d="${d} L400 120 L0 120Z" fill="url(#ar)"/><path d="${d}" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:dr 2s .3s var(--ease) forwards"/><circle cx="${pts[11][0]}" cy="${pts[11][1]}" r="5" fill="#D9A441"/><style>@keyframes dr{to{stroke-dashoffset:0}}</style>`;
+ if(!mapH){mapH=makeMap($('#map1'));pillBtns($('#filters'),vis,()=>mapH.set(LS.filter(l=>vis[l.s])))}mapH.set(LS.filter(l=>vis[l.s]));
+ const top=LS.filter(l=>l.s!=='sold').sort((a,b)=>b.v-a.v).slice(0,4);$('#hot').innerHTML=top.map(card).join('');bindCards($('#hot'));renderWeek();renderNotes();renderContacts()}
+const DN=['SUN','MON','TUE','WED','THU','FRI','SAT'];let selDay=4;
+const CAL=[[4,"9:00 AM","Closing · 77 Telfair Bend","Fort Bend Title"],[4,"2:30 PM","Buyer consult · D. Ortiz","Zoom"],[5,"1:00 PM","Open House · 2418 Lakeview Ct","Riverstone"],[6,"12:00 PM","Photo shoot · 400 Estate Dr","Greatwood"],[7,"10:00 AM","Tour · Dr. Park","60 Cross Creek Ln"],[7,"3:00 PM","Option period ends","1304 Sienna Pkwy"],[8,"11:00 AM","Broker preview","915 Harvest Row"],[10,"4:00 PM","Appraisal · Aliana","18 Aliana Glen"]];
+function renderWeek(){$('#week').innerHTML=[...Array(7)].map((_,i)=>{const d=4+i;return`<div class="day ${d==selDay?'on':''} ${CAL.some(c=>c[0]==d)?'has':''}" data-d="${d}"><small>${DN[(5+i)%7]}</small><b>${d}</b></div>`}).join('');const l=CAL.filter(c=>c[0]==selDay);$('#evs').innerHTML=l.length?l.map(c=>`<div class="ev"><time>${c[1]}</time><div>${c[2]}<small>${c[3]}</small></div></div>`).join(''):'<div class="ev"><small>A quiet day. Time to create.</small></div>'}
+$('#week').onclick=e=>{const d=e.target.closest('.day');if(d){selDay=+d.dataset.d;renderWeek()}};
+function renderNotes(){const N=[["hot","Option period ends Tuesday","1304 Sienna Pkwy · buyer: D. Ortiz","Draft email"],["hot","3 new leads from valuation form","Avg. response so far: 4 min","Reply"],["ok","Dr. Park viewed 60 Cross Creek 5×","Hot lead · suggest a private tour","Book tour"],["ok","Anniversary: Priya Menon (2 yrs)","Dec 12 · send a personal note","Draft note"],["","9 Sweetwater at 21 days on market","Suggest: refresh photos + luxury reel","Create post"]];
+ $('#notes').innerHTML=N.map(n=>`<div class="note ${n[0]}"><div><b style="font-weight:600">${n[1]}</b><small>${n[2]}</small></div><button class="btn" onclick="toast('✨ ${n[3]} · AI draft ready for approval')">${n[3]}</button></div>`).join('')}
+function renderContacts(q=''){q=q.toLowerCase();const r=CT.map((c,i)=>[c,i]).filter(([c])=>(c.n+c.h+c.t+c.note).toLowerCase().includes(q));$('#cc').textContent=r.length+' of '+CT.length;
+ $('#clist').innerHTML=r.map(([c,i])=>`<div class="contact" onclick="openContact(${i})"><div class="av">${c.n[0]}</div><div><b style="font-weight:600">${c.n}</b><small>${c.h} · ${c.note}</small></div><span class="tag">${c.t}</span></div>`).join('')||'<small style="color:var(--mist)">No matches</small>'}
+$('#cs').oninput=e=>renderContacts(e.target.value);
+function sheet(h){$('#sin').innerHTML='<div class="grab"></div>'+h;$('#sheet').classList.add('on')}
+const closeSheet=()=>$('#sheet').classList.remove('on');$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+function openContact(i){const c=CT[i],m=LS.filter(l=>l.s!=='sold'&&c.bud[1]&&l.p/1e3>=c.bud[0]*.95&&l.p/1e3<=c.bud[1]*1.05).slice(0,3);
+ sheet(`<div style="display:flex;gap:14px;align-items:center"><div class="av" style="width:56px;height:56px;font-size:22px">${c.n[0]}</div><div><h2 class="serif">${c.n}</h2><small style="color:var(--gold)">${c.t} · ${c.h}</small></div></div><p style="margin:14px 0;color:var(--mist)">${c.note}${c.bud[1]?` · Budget $${c.bud[0]}K–$${c.bud[1]}K`:''}</p>
+ ${m.length?`<div class="sub">Homes that match</div>${m.map(l=>`<div class="ai" style="cursor:pointer" onclick="openHome(${l.id})"><span>${l.a} · ${l.n}</span><b>${fmt(l.p)}</b></div>`).join('')}`:''}
+ <div class="note ok" style="margin-top:12px"><div><b>AI suggestion</b><small>${m.length?`Send ${m[0].a} with a short personal note.`:'Send a warm personal check-in with local market news.'}</small></div></div>
+ <div class="row"><button class="btn" onclick="toast('✨ Draft created in Gmail');closeSheet()">Draft email</button><button class="btn ghost" onclick="toast('Call logged');closeSheet()">Log call</button><button class="btn ghost" onclick="closeSheet()">Close</button></div>`)}
+let hv={active:1,pending:1,coming:1,sold:0};
+function openHome(id){const l=LS.find(x=>x.id==id);closeSheet();setTimeout(()=>{const calc=dp=>{const L=l.p*(1-dp/100),r=.065/12,pi=L*r/(1-Math.pow(1+r,-360));return Math.round(pi+l.p*.021/12)};
+ sheet(`<div class="gal">${l.im.map(i=>`<div>${img(i)}</div>`).join('')}</div>
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="st" style="position:static;background:${SC_[l.s][0]}">${SC_[l.s][1]}</span><h2 class="serif" style="margin-top:10px">${full(l.p)}</h2><div style="color:var(--mist)">${l.a}, ${l.c}, TX · ${l.n}</div></div><button class="heart on" style="position:static;flex:none" onclick="this.textContent=this.textContent=='♥'?'♡':'♥'">♥</button></div>
+ <div class="stats"><div><b>${l.b}</b><span>Beds</span></div><div><b>${l.ba}</b><span>Baths</span></div><div><b>${l.sf.toLocaleString()}</b><span>Sq Ft</span></div><div><b>${l.yr}</b><span>Built</span></div></div>
+ <p style="color:var(--mist)">${l.t}</p>
+ <div class="sub">Engagement · last 30 days</div><div class="stats"><div><b>${l.v.toLocaleString()}</b><span>Views</span></div><div><b>${l.sv}</b><span>Saves</span></div><div><b>${l.q}</b><span>Inquiries</span></div><div><b>${l.s==='coming'?'—':l.dom}</b><span>Days</span></div></div>
+ <div class="sub">Interested customers</div>${l.int.map(([ci,a])=>`<div class="contact" style="padding:8px" onclick="openContact(${ci})"><div class="av" style="width:34px;height:34px;font-size:14px">${CT[ci].n[0]}</div><div><b style="font-weight:600">${CT[ci].n}</b><small>${a}</small></div><span class="tag">${CT[ci].t}</span></div>`).join('')}
+ <div class="sub">AI suggestions</div>${l.ai.map(a=>`<div class="ai"><span>✨ ${a}</span><button class="btn" style="height:28px" onclick="toast('✨ Queued')">Do it</button></div>`).join('')}
+ <div class="sub">Est. monthly payment</div><div style="display:flex;align-items:center;gap:12px"><input type="range" min="5" max="50" value="20" style="flex:1;accent-color:#2EC4B6" oninput="$('#mp').textContent='$'+(${l.p}*(1-this.value/100)*(.065/12)/(1-Math.pow(1+.065/12,-360))+${l.p}*.021/12).toLocaleString(undefined,{maximumFractionDigits:0})+'/mo';$('#dl').textContent=this.value+'% down'"><span id="dl" style="color:var(--mist);min-width:70px">20% down</span></div><div class="hero serif" id="mp" style="font-size:34px">$${calc(20).toLocaleString()}/mo</div><small style="color:var(--mist)">6.5% rate, 30 yr, incl. est. tax/insurance (sample).</small>
+ <div class="row"><button class="btn" onclick="toast('📅 Tour scheduled (demo)');closeSheet()">Schedule tour</button><button class="btn ghost" onclick="postFor(${l.id})">Create social post</button><button class="btn ghost" onclick="toast('Link copied (demo)')">Share</button></div>`)},60)}
+function postFor(id){const l=LS.find(x=>x.id==id);SC.cards.unshift({t:(l.s==='sold'?'Just Sold · ':l.s==='coming'?'Coming Soon · ':'Just Listed · ')+l.a,c:0,pf:["IG","FB","LI"],th:"Listing",d:5});closeSheet();refresh();toast('✨ Post idea added to Social board')}
+function renderHomes(){const mn=+$('#pmin').value,mxp=+$('#pmax').value,bd=+$('#hbeds').value,q=$('#hq').value.toLowerCase(),so=$('#hsort').value;
+ $('#plabel').textContent=fmt(mn)+' – '+fmt(mxp);
+ let l=LS.filter(h=>hv[h.s]&&h.p>=mn&&h.p<=mxp&&h.b>=bd&&(h.a+h.n+h.c).toLowerCase().includes(q));
+ l.sort((a,b)=>so==='pa'?a.p-b.p:so==='pd'?b.p-a.p:so==='new'?a.dom-b.dom:b.v-a.v);
+ $('#hcount').textContent=l.length+' homes · '+full(l.reduce((s,h)=>s+h.p,0))+' total volume';$('#hgrid').innerHTML=l.map(card).join('')||'<small style="color:var(--mist)">No homes match.</small>';bindCards($('#hgrid'));if(mapM)mapM.set(l)}
+function initHomes(){if(!mapM){mapM=makeMap($('#map2'));pillBtns($('#hfil'),hv,renderHomes);['pmin','pmax','hbeds','hsort'].forEach(i=>$('#'+i).oninput=renderHomes);$('#hq').oninput=renderHomes;
+ $('#mtog').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#mtog button').forEach(x=>x.classList.toggle('on',x==b));$('#split').classList.toggle('showmap',b.dataset.m==='map')}}renderHomes()}
+let SC={cols:["Ideas","Drafting","Needs Approval","Scheduled","Posted"],cards:[
+{t:"Just Sold · 77 Telfair Bend",c:0,pf:["IG","FB"],th:"Listing",d:7},{t:"Top 10 Parks & Trails: Riverstone",c:0,pf:["Blog","IG"],th:"Neighborhood",d:9},{t:"Luxury reel · 9 Sweetwater Cir",c:1,pf:["IG","LI"],th:"Listing",d:10},{t:"Coming Soon · 12 Willow Bend",c:1,pf:["FB","IG"],th:"Listing",d:11},
+{t:"Fort Bend in 60 Seconds · Dec",c:2,pf:["YT","IG"],th:"Market",d:14},{t:"What $450K Buys Across Fort Bend",c:2,pf:["IG","LI"],th:"Market",d:16},{t:"Home Value Friday",c:3,pf:["FB","LI"],th:"Lead Gen",d:18},{t:"Open House · 2418 Lakeview Ct",c:3,pf:["IG","FB"],th:"Event",d:5},{t:"Welcome to Sienna drive-through",c:4,pf:["YT"],th:"Neighborhood",d:2},{t:"Client testimonial · Shah family",c:4,pf:["FB","IG"],th:"Proof",d:1}]};
+let EV={cols:["Planned","Promoting","This Week","Hosted","Follow-up Done"],cards:[
+{t:"Open House · 2418 Lakeview Ct",c:2,d:5,pr:45,tm:"Sat 1–4 PM",ck:[["Comps ready",1],["Staging confirmed",1],["QR flyers printed",0],["Digital sign-in live",0],["Social teaser posted",1]]},
+{t:"Broker Preview · 915 Harvest Row",c:1,d:8,pr:30,tm:"Tue 11 AM",ck:[["Photos uploaded",1],["Invite agents",0],["Lunch catering",0]]},
+{t:"Luxury Preview · 9 Sweetwater Cir",c:1,d:12,pr:40,tm:"Dec 12 · 5 PM",ck:[["Guest list",1],["Caterer",0],["Drone reel",0]]},
+{t:"Listing Launch · 400 Estate Dr",c:0,d:17,pr:10,tm:"Dec 17",ck:[["Pro photography",0],["Price strategy",0],["Video walkthrough",0]]},
+{t:"Client Appreciation Mixer",c:0,d:20,pr:5,tm:"Dec 20 · 6 PM",ck:[["Venue",0],["Guest list",0],["Gifts",0]]},
+{t:"Open House · 77 Telfair Bend",c:3,d:-6,pr:100,tm:"Sat 1–4 PM",ck:[["Visitors exported",1],["Follow-ups drafted",1],["Seller report",0]]},
+{t:"Open House · 1304 Sienna",c:4,d:-13,pr:100,tm:"Done",ck:[["Visitors exported",1],["Follow-ups sent",1],["Seller report",1]]}]};
+function board(S,el,kind){el.innerHTML=S.cols.map((n,ci)=>`<div class="col" data-c="${ci}"><h4>${n}<span>${S.cards.filter(c=>c.c==ci).length}</span></h4>${S.cards.map((c,i)=>c.c!=ci?'':kind==='s'?`<div class="k" draggable="true" data-i="${i}"><b>${c.t}</b><small>${new Date(2026,11,c.d).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small><div class="pl">${c.pf.map(p=>`<em>${p}</em>`).join('')}<em class="g">${c.th}</em></div></div>`:`<div class="k" draggable="true" data-i="${i}"><b>${c.t}</b><small>${c.tm}</small><div class="bar"><i style="width:${c.pr}%"></i></div><div class="pl"><em class="p">${c.ck.filter(x=>x[1]).length}/${c.ck.length} tasks</em></div></div>`).join('')}</div>`).join('');
+ el.querySelectorAll('.k').forEach(k=>{k.ondragstart=e=>{k.classList.add('drag');e.dataTransfer.setData('t',k.dataset.i)};k.ondragend=()=>k.classList.remove('drag');k.onclick=()=>openCard(S,+k.dataset.i,kind)});
+ el.querySelectorAll('.col').forEach(c=>{c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');c.ondrop=e=>{e.preventDefault();S.cards[+e.dataTransfer.getData('t')].c=+c.dataset.c;refresh();toast('Moved to '+S.cols[c.dataset.c])}})}
+function openCard(S,i,kind){const c=S.cards[i];window._S=S;window._i=i;sheet(`<h2 class="serif">${c.t}</h2><small style="color:var(--gold)">${kind==='s'?c.th+' · '+c.pf.join(' / '):c.tm}</small>${kind==='e'?c.ck.map((x,j)=>`<div class="chk ${x[1]?'d':''}" onclick="tick(${j})"><u>${x[1]?'✓':''}</u><span>${x[0]}</span></div>`).join(''):'<p style="margin:14px 0;color:var(--mist)">AI can draft captions, hashtags and a Canva layout from this idea.</p>'}<div class="sub">Move to</div><div class="row" style="margin-top:0">${S.cols.map((n,j)=>`<button class="btn ${j==c.c?'':'ghost'}" onclick="mv(${j})">${n}</button>`).join('')}</div>${kind==='s'?'<div class="row"><button class="btn" onclick="toast(\'✨ Caption + Canva design generated\');closeSheet()">✨ Generate with AI</button></div>':''}`)}
+function tick(j){const c=_S.cards[_i];c.ck[j][1]^=1;c.pr=Math.round(c.ck.filter(x=>x[1]).length/c.ck.length*100);refresh();openCard(_S,_i,'e')}
+function mv(j){_S.cards[_i].c=j;closeSheet();refresh();toast('Moved to '+_S.cols[j])}
+function addCard(k){if(k==='social'){SC.cards.unshift({t:"New idea — tap to edit",c:0,pf:["IG"],th:"Market",d:5});toast('💡 Idea added')}else{EV.cards.unshift({t:"New Event",c:0,d:9,pr:0,tm:"TBD",ck:[["Set date",0],["Promote",0]]});toast('📅 Event added')}refresh()}
+function calView(){const cells=['<div></div>','<div></div>'];for(let d=1;d<=31;d++){const it=SC.cards.filter(c=>c.d==d).map(c=>`<i>${c.t}</i>`).join('')+EV.cards.filter(c=>c.d==d).map(c=>`<i class="e">${c.t}</i>`).join('');cells.push(`<div class="cell ${d==4?'today':''}"><b>${d}</b>${it}</div>`)}
+ $('#scal').innerHTML='<div class="card" style="animation:none"><h3>December 2026 <span style="color:var(--aqua)">■ Events</span></h3><div class="cal">'+DN.map(d=>`<div class="h">${d}</div>`).join('')+cells.join('')+'</div></div>'}
+function refresh(){board(SC,$('#sboard'),'s');board(EV,$('#eboard'),'e');calView()}
+$('#sseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#sseg button').forEach(x=>x.classList.toggle('on',x==b));$('#sboard').style.display=b.dataset.m==='board'?'':'none';$('#scal').style.display=b.dataset.m==='cal'?'':'none'};
+function pill(){const b=$('#tabs button.on'),p=$('#tabs .pill');if(b){p.style.left=b.offsetLeft+'px';p.style.width=b.offsetWidth+'px'}}
+function go(v){$$('.view').forEach(s=>s.classList.toggle('on',s.id===v));$$('#tabs button,#bottom button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));pill();scrollTo({top:0,behavior:'smooth'});if(v==='home')initHome();if(v==='homes')initHomes()}
+$$('#tabs button,#bottom button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+const gs=$('#gs'),gr=$('#gres');gs.oninput=()=>{const q=gs.value.trim().toLowerCase();if(!q){gr.classList.remove('on');return}
+ const a=CT.map((c,i)=>[c,i]).filter(([c])=>(c.n+c.h+c.t).toLowerCase().includes(q)).slice(0,4),b=LS.filter(l=>(l.a+l.n+l.c).toLowerCase().includes(q)).slice(0,4),c=SC.cards.filter(x=>x.t.toLowerCase().includes(q)).slice(0,4);
+ gr.innerHTML=(b.length?'<h6>Homes</h6>'+b.map(x=>`<div class="it" onclick="openHome(${x.id});gr.classList.remove('on')">${x.a}<span>${full(x.p)} · ${SC_[x.s][1]}</span></div>`).join(''):'')+(a.length?'<h6>Contacts</h6>'+a.map(([x,i])=>`<div class="it" onclick="openContact(${i});gr.classList.remove('on')">${x.n}<span>${x.h}</span></div>`).join(''):'')+(c.length?'<h6>Content</h6>'+c.map(x=>`<div class="it" onclick="go('social');gr.classList.remove('on')">${x.t}<span>${SC.cols[x.c]}</span></div>`).join(''):'')||'<div class="it"><span>No results</span></div>';gr.classList.add('on')};
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))gr.classList.remove('on')});
+addEventListener('resize',pill);refresh();initHome();setTimeout(pill,60);
+</script></body></html>
