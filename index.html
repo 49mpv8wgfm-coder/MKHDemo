@@ -29,10 +29,19 @@ nav.tabs .pill{position:absolute;top:4px;bottom:4px;border-radius:999px;backgrou
 main{max-width:1320px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left))}
 section.view{display:none}section.view.on{display:block;animation:rise .6s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-6px)}}
-.hello{margin-bottom:18px}.hello h1{font-size:clamp(26px,4.5vw,40px);font-weight:500;line-height:1.1}
+.hello{margin-bottom:18px}.hello h1{font-size:clamp(28px,4.8vw,44px);font-weight:500;line-height:1.1}.hello p{color:var(--mist);margin-top:8px;font-size:15px}.hello p b{color:var(--gold);font-weight:600}
 .hello h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#f3d48c,var(--gold));-webkit-background-clip:text;color:transparent;background-size:200%;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:200%}}
 .badge{display:inline-block;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,164,65,.4);padding:6px 12px;border-radius:999px;background:rgba(217,164,65,.07);margin-bottom:10px}
+.exec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.ex{position:relative;padding:18px 18px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(91,42,134,.62),rgba(36,18,56,.72));border:1px solid rgba(217,164,65,.28);cursor:pointer;overflow:hidden;transition:.45s var(--ease);animation:rise .7s var(--ease) both;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ex:nth-child(2){animation-delay:.07s}.ex:nth-child(3){animation-delay:.14s}.ex:nth-child(4){animation-delay:.21s}
+.ex:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 40px -12px var(--gold)}
+.ex::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(46,196,182,.32),transparent 70%)}
+.ex small{letter-spacing:2px;font-size:10.5px;text-transform:uppercase;color:var(--mist)}
+.ex .n{font-size:clamp(46px,6vw,66px);line-height:1;margin:8px 0 8px;font-weight:500;background:linear-gradient(120deg,#fff,var(--gold) 60%,#f3d48c);-webkit-background-clip:text;color:transparent}
+.ex .m{font-size:12.5px;color:var(--mist);line-height:1.5}.ex .m b{color:var(--ivory);font-weight:600}
+@media(max-width:820px){.exec{grid-template-columns:1fr 1fr}.ex{padding:14px}}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
 .card{position:relative;grid-column:span 12;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:20px;backdrop-filter:blur(18px) saturate(140%);overflow:hidden;transition:transform .5s var(--ease),border-color .3s,box-shadow .4s;box-shadow:0 10px 40px rgba(0,0,0,.25);animation:rise .7s var(--ease) both}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(46,196,182,.12),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -82,6 +91,9 @@ svg.chart{width:100%;height:120px;overflow:visible}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .h{text-align:center;color:var(--mist);font-size:11px;letter-spacing:1.5px;padding:6px}
 .cell{min-height:92px;border:1px solid var(--line);border-radius:12px;padding:6px;background:rgba(255,255,255,.03);font-size:11px}.cell b{color:var(--mist);font-size:12px}.cell.today{border-color:var(--gold);box-shadow:0 0 20px -6px var(--gold)}
 .cell i{display:block;font-style:normal;margin-top:4px;padding:3px 6px;border-radius:7px;background:rgba(91,42,134,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}.cell i.e{background:rgba(46,196,182,.25)}
+.pd{display:grid;grid-template-columns:1.4fr .9fr 1.2fr 1.1fr;gap:12px;align-items:center;padding:12px 8px;border-top:1px solid var(--line);border-radius:12px;transition:.3s var(--ease);cursor:default}.pd:hover{background:rgba(255,255,255,.05)}
+.pd small{color:var(--mist);display:block;font-size:12px}.pd .stg{font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(46,196,182,.14);color:var(--aqua);white-space:nowrap}.pd .stg.cc{background:rgba(217,164,65,.16);color:var(--gold)}
+@media(max-width:700px){.pd{grid-template-columns:1fr 1fr}.pd>:nth-child(3){grid-column:1/3}}
 .hbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .price{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13px;color:var(--mist)}.price input{accent-color:var(--aqua);width:110px}.price b{color:var(--gold);min-width:112px;text-align:center;font-weight:600}
 .split{display:grid;gap:16px;grid-template-columns:1fr}
@@ -123,15 +135,17 @@ svg.chart{width:100%;height:120px;overflow:visible}
 </header>
 <main>
 <section class="view on" id="home">
- <div class="hello"><div class="badge">Concept Demo · Dummy Data</div><h1 class="serif" id="greet"></h1></div>
+ <div class="hello"><div class="badge">Concept Demo · Dummy Data</div><h1 class="serif" id="greet"></h1><p id="sub"></p></div>
+ <div class="exec" id="exec"></div>
  <div class="grid">
   <div class="card" style="padding:14px 18px"><div class="today" id="today"></div></div>
   <div class="card s5"><h3>Closed Volume · YTD <span style="color:var(--gold)">2026</span></h3>
    <div class="hero serif" id="hero">$0</div><div class="delta">▲ 18.4% vs. last year</div>
    <svg class="chart" id="chart" viewBox="0 0 400 120" preserveAspectRatio="none"></svg>
-   <div class="kpis"><div class="kpi"><b id="k1">0</b><span>Closings</span></div><div class="kpi"><b id="k2">0</b><span>Active</span></div><div class="kpi"><b id="k3">0</b><span>Pending</span></div></div></div>
+   <div class="kpis"><div class="kpi"><b id="k1">0</b><span>Closed YTD</span></div><div class="kpi"><b id="k2">0</b><span>Active</span></div><div class="kpi"><b id="k3">0</b><span>Pending</span></div></div></div>
   <div class="card s7"><h3>Market Map <span>Tap a price</span></h3>
    <div class="filters" id="filters" style="margin-bottom:12px"></div><div class="map" id="map1"></div></div>
+  <div class="card"><h3>Pending Deals Pipeline <span id="pdv" style="color:var(--gold)"></span></h3><div id="pdl"></div></div>
   <div class="card s5"><h3>This Week</h3><div class="week" id="week"></div><div id="evs"></div></div>
   <div class="card s7"><h3>Important</h3><div id="notes"></div></div>
   <div class="card"><h3>Hottest Homes · Engagement <button class="btn ghost" style="height:30px" onclick="go('homes')">See all</button></h3><div class="lgrid" id="hot"></div></div>
@@ -193,6 +207,24 @@ const CT=[
 {n:"Tom & Grace Nguyen",h:"Greatwood",t:"Past Client",note:"Considering a move-up in 2027",bud:[550,900]},
 {n:"Farah Siddiqui",h:"Sweetwater",t:"Seller",note:"Pricing review pending",bud:[0,0]},
 {n:"Kevin Brooks",h:"Pecan Grove",t:"Lender Partner",note:"Mortgage · Fort Bend",bud:[0,0]}];
+const PD=[
+{a:"1304 Sienna Pkwy",p:425000,st:"Option Period",pr:25,nx:"Option ends Tue Dec 8",w:"Buyer · D. Ortiz"},
+{a:"18 Aliana Glen",p:455000,st:"Appraisal",pr:55,nx:"Appraisal Thu Dec 10",w:"Buyer · L. Whitfield"},
+{a:"41 Bluebonnet Way",p:515000,st:"Financing",pr:65,nx:"Loan docs due Fri Dec 11",w:"Seller · Sugar Land"},
+{a:"230 Lake Pointe Dr",p:338000,st:"Clear to Close",pr:95,nx:"Closing Wed Dec 9",w:"Buyer · Missouri City"},
+{a:"17 Prairie Wind Ln",p:612000,st:"Clear to Close",pr:92,nx:"Closing Tue Dec 15",w:"Seller · Richmond"},
+{a:"8 Imperial Oaks Ct",p:779000,st:"Option Period",pr:28,nx:"Option ends Mon Dec 14",w:"Buyer · Sugar Land"},
+{a:"502 Cypress Bend",p:329000,st:"Inspection",pr:38,nx:"Inspection Sat Dec 5",w:"Buyer · Stafford"}];
+const CL=[
+{a:"77 Telfair Bend",p:389000,d:"Fri Dec 4",t:"9:00 AM",w:"Shah family · Fort Bend Title"},
+{a:"230 Lake Pointe Dr",p:338000,d:"Wed Dec 9",t:"2:00 PM",w:"Buyer · Missouri City"},
+{a:"17 Prairie Wind Ln",p:612000,d:"Tue Dec 15",t:"10:30 AM",w:"Seller · Richmond"}];
+const SH=[
+{a:"210 Murphy Rd",d:"Sat Dec 5",t:"11:00 AM",w:"Marcus Bell · investor"},
+{a:"915 Harvest Row",d:"Sat Dec 5",t:"2:00 PM",w:"Lauren Whitfield"},
+{a:"2418 Lakeview Ct",d:"Sun Dec 6",t:"1:00 PM",w:"Priya Menon"},
+{a:"60 Cross Creek Ln",d:"Mon Dec 7",t:"10:00 AM",w:"Dr. Elena Park · private tour"},
+{a:"400 Estate Dr",d:"Wed Dec 9",t:"4:00 PM",w:"Tom & Grace Nguyen"}];
 const MONTH=[22,31,28,40,47,52,60,58,66,72,69,81];
 function countUp(el,to,f,ms=1400){const t0=performance.now();(function t(n){const p=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-p,4);el.textContent=f(to*e);if(p<1)requestAnimationFrame(t)})(t0)}
 function makeMap(el){el.innerHTML=`<svg viewBox="0 0 800 500"><defs><radialGradient id="g1"><stop offset="0" stop-color="#2a1442"/><stop offset="1" stop-color="#0d0719"/></radialGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(183,166,214,.06)"/></pattern></defs><g class="w"><rect x="-400" y="-300" width="1600" height="1100" fill="url(#g1)"/><rect x="-400" y="-300" width="1600" height="1100" fill="url(#grid)"/><path d="M-400 380 C 50 300 200 460 420 380 S 800 300 1200 400 V800 H-400Z" fill="rgba(46,196,182,.07)"/><path d="M-100 120 L900 260" stroke="rgba(217,164,65,.22)" stroke-width="5" fill="none"/><path d="M280 -100 L360 700" stroke="rgba(217,164,65,.16)" stroke-width="4" fill="none"/><path d="M560 -100 C520 200 640 300 600 700" stroke="rgba(183,166,214,.18)" stroke-width="3" fill="none"/><path d="M-100 330 H900" stroke="rgba(183,166,214,.1)" stroke-width="2"/><g fill="rgba(183,166,214,.35)" font-size="13" letter-spacing="4"><text x="90" y="90">SUGAR LAND</text><text x="470" y="75">RICHMOND</text><text x="60" y="450">MISSOURI CITY</text><text x="570" y="440">FULSHEAR</text><text x="640" y="170">STAFFORD</text></g><g class="pins"></g></g></svg><div class="mapctl"><button class="zi">+</button><button class="zo">−</button><button class="zr">⌖</button></div><div class="pop"></div>`;
@@ -209,19 +241,29 @@ let vis={active:1,pending:1,coming:1,sold:1},saved=new Set([3,4]),mapH,mapM;
 function pillBtns(el,v,cb){el.innerHTML=Object.entries(SC_).map(([k,c])=>`<button class="f ${v[k]?'on':''}" data-s="${k}" style="color:${c[0]}"><i style="background:${c[0]}"></i>${c[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.f');if(!b)return;v[b.dataset.s]^=1;b.classList.toggle('on');cb()}}
 function card(l,i=0){return`<div class="home" style="animation-delay:${i*.05}s" data-id="${l.id}"><div class="ph">${img(l.im[0])}<span class="st" style="background:${SC_[l.s][0]}">${SC_[l.s][1]}</span><button class="heart ${saved.has(l.id)?'on':''}" data-h="${l.id}">${saved.has(l.id)?'♥':'♡'}</button><div class="pp serif" style="font-size:24px;color:#fff">${full(l.p)}</div></div><div class="hb"><div class="a">${l.a}</div><div class="s">${l.n} · ${l.c}, TX</div><div class="s" style="margin-top:4px"><b style="color:var(--ivory)">${l.b}</b> bd · <b style="color:var(--ivory)">${l.ba}</b> ba · <b style="color:var(--ivory)">${l.sf.toLocaleString()}</b> sf</div><div class="eng"><span>👁 <b>${l.v.toLocaleString()}</b></span><span>♥ <b>${l.sv}</b></span><span>✉ <b>${l.q}</b></span><span style="margin-left:auto">${l.s==='coming'?'Soon':l.dom+'d'}</span></div></div></div>`}
 function bindCards(root){root.querySelectorAll('.home').forEach(h=>{h.onclick=e=>{if(e.target.closest('.heart'))return;openHome(+h.dataset.id)};h.onmouseenter=()=>mapM&&mapM.hl(h.dataset.id);h.onmouseleave=()=>mapM&&mapM.hl(0)});root.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{const id=+b.dataset.h;saved.has(id)?saved.delete(id):saved.add(id);b.classList.toggle('on');b.textContent=saved.has(id)?'♥':'♡';toast(saved.has(id)?'♥ Saved to favorites':'Removed from favorites')})}
+function renderExec(){const pv=PD.reduce((s,d)=>s+d.p,0),gci=Math.round(pv*.0275/1000);
+ $('#exec').innerHTML=`<div class="ex" onclick="openList('cl')"><small>Closings · Next 14 Days</small><div class="n serif" id="e1">0</div><div class="m"><b>${CL[0].a}</b> · today<br>${CL[1].d} · ${CL[1].a}<br>${CL[2].d} · ${CL[2].a}</div></div>
+ <div class="ex" onclick="openList('sh')"><small>Showings · This Week</small><div class="n serif" id="e2">0</div><div class="m">Next: <b>${SH[0].d.split(' ')[0]} ${SH[0].t}</b><br>${SH[0].a}<br>${SH[0].w}</div></div>
+ <div class="ex" onclick="openList('pd')"><small>Pending Deals</small><div class="n serif" id="e3">0</div><div class="m"><b>${fmt(pv)}</b> under contract<br>2 clear to close<br>2 option periods ending soon</div></div>
+ <div class="ex" onclick="toast('Projected GCI uses 2.75% per side (illustrative).')"><small>Projected Commission</small><div class="n serif" id="e4">$0</div><div class="m">From pending deals<br><b>2.75%</b> per side · before split</div></div>`;
+ countUp($('#e1'),CL.length,v=>Math.round(v),1100);countUp($('#e2'),SH.length,v=>Math.round(v),1100);countUp($('#e3'),PD.length,v=>Math.round(v),1100);countUp($('#e4'),gci,v=>'$'+Math.round(v)+'K',1400);
+ $('#sub').innerHTML=`Here's your day: <b>${CL.length} closings</b>, <b>${SH.length} showings</b>, <b>${PD.length} pending deals</b>.`;
+ $('#pdv').textContent=fmt(pv)+' under contract';
+ $('#pdl').innerHTML=PD.slice().sort((a,b)=>b.pr-a.pr).map(d=>`<div class="pd"><div><b style="font-weight:600">${d.a}</b><small>${d.w}</small></div><div><b class="serif" style="color:var(--gold)">${full(d.p)}</b></div><div><span class="stg ${d.pr>90?'cc':''}">${d.st}</span><div class="bar"><i style="width:${d.pr}%"></i></div></div><div><small style="color:var(--ivory)">${d.nx}</small></div></div>`).join('')}
+function openList(k){const T={cl:['Closings',CL.map(c=>`<div class="ev"><time>${c.d.split(' ').slice(1).join(' ')}<br>${c.t}</time><div>${c.a} · <b style="color:var(--gold)">${fmt(c.p)}</b><small>${c.w}</small></div></div>`).join('')],sh:['Showings This Week',SH.map(c=>`<div class="ev"><time>${c.d.split(' ').slice(1).join(' ')}<br>${c.t}</time><div>${c.a}<small>${c.w}</small></div></div>`).join('')],pd:['Pending Deals',PD.map(c=>`<div class="ev"><time>${fmt(c.p)}</time><div>${c.a}<small>${c.st} · ${c.nx}</small></div></div>`).join('')]}[k];sheet(`<h2 class="serif">${T[0]}</h2><div style="margin-top:10px">${T[1]}</div><div class="row"><button class="btn" onclick="toast('✨ Reminder emails drafted for approval');closeSheet()">✨ Draft reminders</button><button class="btn ghost" onclick="closeSheet()">Close</button></div>`)}
 function initHome(){const h=new Date().getHours();$('#greet').innerHTML=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', <em>Mona</em>';
- const act=LS.filter(l=>l.s==='active').length,pen=LS.filter(l=>l.s==='pending').length;
- countUp($('#hero'),14.8,v=>'$'+v.toFixed(1)+'M');countUp($('#k1'),38,v=>Math.round(v));countUp($('#k2'),act,v=>Math.round(v));countUp($('#k3'),pen,v=>Math.round(v));
+ const act=LS.filter(l=>l.s==='active').length;
+ countUp($('#hero'),14.8,v=>'$'+v.toFixed(1)+'M');countUp($('#k1'),38,v=>Math.round(v));countUp($('#k2'),act,v=>Math.round(v));countUp($('#k3'),PD.length,v=>Math.round(v));renderExec();
  $('#today').innerHTML=[["hot","Option period ends Tue · 1304 Sienna Pkwy"],["","Closing Fri · 77 Telfair Bend"],["","Open house Sat · 2418 Lakeview Ct"],["hot","3 leads waiting for reply"],["","Dr. Park requested a tour · 60 Cross Creek"]].map(x=>`<div class="chip ${x[0]}"><span class="dot"></span>${x[1]}</div>`).join('');
  const mx=Math.max(...MONTH),pts=MONTH.map((v,i)=>[i*(400/11),110-(v/mx)*95]),d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
  $('#chart').innerHTML=`<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2EC4B6"/><stop offset="1" stop-color="#D9A441"/></linearGradient><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A441" stop-opacity=".3"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></linearGradient></defs><path d="${d} L400 120 L0 120Z" fill="url(#ar)"/><path d="${d}" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="animation:dr 2s .3s var(--ease) forwards"/><circle cx="${pts[11][0]}" cy="${pts[11][1]}" r="5" fill="#D9A441"/><style>@keyframes dr{to{stroke-dashoffset:0}}</style>`;
  if(!mapH){mapH=makeMap($('#map1'));pillBtns($('#filters'),vis,()=>mapH.set(LS.filter(l=>vis[l.s])))}mapH.set(LS.filter(l=>vis[l.s]));
  const top=LS.filter(l=>l.s!=='sold').sort((a,b)=>b.v-a.v).slice(0,4);$('#hot').innerHTML=top.map(card).join('');bindCards($('#hot'));renderWeek();renderNotes();renderContacts()}
 const DN=['SUN','MON','TUE','WED','THU','FRI','SAT'];let selDay=4;
-const CAL=[[4,"9:00 AM","Closing · 77 Telfair Bend","Fort Bend Title"],[4,"2:30 PM","Buyer consult · D. Ortiz","Zoom"],[5,"1:00 PM","Open House · 2418 Lakeview Ct","Riverstone"],[6,"12:00 PM","Photo shoot · 400 Estate Dr","Greatwood"],[7,"10:00 AM","Tour · Dr. Park","60 Cross Creek Ln"],[7,"3:00 PM","Option period ends","1304 Sienna Pkwy"],[8,"11:00 AM","Broker preview","915 Harvest Row"],[10,"4:00 PM","Appraisal · Aliana","18 Aliana Glen"]];
+const CAL=[[4,"9:00 AM","Closing · 77 Telfair Bend","Fort Bend Title"],[4,"2:30 PM","Buyer consult · D. Ortiz","Zoom"],[5,"11:00 AM","Showing · 210 Murphy Rd","Marcus Bell"],[5,"1:00 PM","Open House · 2418 Lakeview Ct","Riverstone"],[5,"2:00 PM","Showing · 915 Harvest Row","Lauren Whitfield"],[6,"1:00 PM","Showing · 2418 Lakeview Ct","Priya Menon"],[7,"10:00 AM","Private tour · Dr. Park","60 Cross Creek Ln"],[8,"3:00 PM","Option period ends","1304 Sienna Pkwy"],[9,"2:00 PM","Closing · 230 Lake Pointe Dr","Missouri City"],[9,"4:00 PM","Showing · 400 Estate Dr","Nguyen family"],[10,"4:00 PM","Appraisal · Aliana","18 Aliana Glen"]];
 function renderWeek(){$('#week').innerHTML=[...Array(7)].map((_,i)=>{const d=4+i;return`<div class="day ${d==selDay?'on':''} ${CAL.some(c=>c[0]==d)?'has':''}" data-d="${d}"><small>${DN[(5+i)%7]}</small><b>${d}</b></div>`}).join('');const l=CAL.filter(c=>c[0]==selDay);$('#evs').innerHTML=l.length?l.map(c=>`<div class="ev"><time>${c[1]}</time><div>${c[2]}<small>${c[3]}</small></div></div>`).join(''):'<div class="ev"><small>A quiet day. Time to create.</small></div>'}
 $('#week').onclick=e=>{const d=e.target.closest('.day');if(d){selDay=+d.dataset.d;renderWeek()}};
-function renderNotes(){const N=[["hot","Option period ends Tuesday","1304 Sienna Pkwy · buyer: D. Ortiz","Draft email"],["hot","3 new leads from valuation form","Avg. response so far: 4 min","Reply"],["ok","Dr. Park viewed 60 Cross Creek 5×","Hot lead · suggest a private tour","Book tour"],["ok","Anniversary: Priya Menon (2 yrs)","Dec 12 · send a personal note","Draft note"],["","9 Sweetwater at 21 days on market","Suggest: refresh photos + luxury reel","Create post"]];
+function renderNotes(){const N=[["hot","Option period ends Tuesday","1304 Sienna Pkwy · buyer: D. Ortiz","Draft email"],["hot","3 new leads from valuation form","Avg. response so far: 4 min","Reply"],["ok","Dr. Park viewed 60 Cross Creek 5×","Hot lead · private tour is booked Monday","Prep tour"],["ok","Anniversary: Priya Menon (2 yrs)","Dec 12 · send a personal note","Draft note"],["","9 Sweetwater at 21 days on market","Suggest: refresh photos + luxury reel","Create post"]];
  $('#notes').innerHTML=N.map(n=>`<div class="note ${n[0]}"><div><b style="font-weight:600">${n[1]}</b><small>${n[2]}</small></div><button class="btn" onclick="toast('✨ ${n[3]} · AI draft ready for approval')">${n[3]}</button></div>`).join('')}
 function renderContacts(q=''){q=q.toLowerCase();const r=CT.map((c,i)=>[c,i]).filter(([c])=>(c.n+c.h+c.t+c.note).toLowerCase().includes(q));$('#cc').textContent=r.length+' of '+CT.length;
  $('#clist').innerHTML=r.map(([c,i])=>`<div class="contact" onclick="openContact(${i})"><div class="av">${c.n[0]}</div><div><b style="font-weight:600">${c.n}</b><small>${c.h} · ${c.note}</small></div><span class="tag">${c.t}</span></div>`).join('')||'<small style="color:var(--mist)">No matches</small>'}
